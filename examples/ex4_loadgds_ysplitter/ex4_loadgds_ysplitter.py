@@ -21,6 +21,7 @@ layer_device = ly.layer(1, 0)  # layer to define device's objects
 layer_pinrec = ly.layer(69, 0)  # layer to define device's ports
 layer_devrec = ly.layer(68, 0)  # layer to define device's boundaries
 
+
 # %% extract the gds cell parameters for simulation and setup simulation
 # define geometry
 thick_dev = 0.22  # device layer thickness
@@ -31,7 +32,7 @@ z_span = 4  # simulation z-span
 
 # frequency and bandwidth of pulsed excitation
 in_port = 'opt1'  # input port
-wavl_min = 1.5  # simulation wavelength start (microns)
+wavl_min = 1.25  # simulation wavelength start (microns)
 wavl_max = 1.6  # simulation wavelength end (microns)
 wavl_pts = 51
 
@@ -40,12 +41,15 @@ mat_dev = td.material_library["cSi"]["Li1993_293K"]
 mat_sub = td.Medium(permittivity=1.48**2)
 mat_super = td.Medium(permittivity=1.48**2)
 
+# define symmetry across Z axis (TE mode) - set to -1 for anti symmetric
+symmetry = (0, 0, 1)  # probably not a good idea to set symmetry with sidewall angle?
+
 simulation = sim.make_sim(cell, ly, layer_device, layer_devrec, layer_pinrec,
                           wavl_min=wavl_min, wavl_max=wavl_max, wavl_pts=wavl_pts,
                           in_port=in_port, z_span=z_span, thick_dev=thick_dev,
                           thick_sub=thick_sub, thick_super=thick_super,
                           mat_dev=mat_dev, mat_sub=mat_sub, mat_super=mat_super,
-                          angle=sidewall_angle, visualize=True)
+                          angle=sidewall_angle, symmetry=symmetry, visualize=True)
 
 
 # %% upload and run the simulation
