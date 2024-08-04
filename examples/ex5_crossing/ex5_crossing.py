@@ -26,14 +26,14 @@ layer_devrec = ly.layer(68, 0)  # layer to define device's boundaries
 thick_dev = 0.22  # device layer thickness
 thick_sub = 2  # substrate thickness
 thick_super = 3  # superstrate thickness (microns)
-sidewall_angle = 85  # device layer sidewall angle (degrees)
+sidewall_angle = 90  # device layer sidewall angle (degrees)
 z_span = 4  # simulation z-span
 
 # frequency and bandwidth of pulsed excitation
 in_port = 'opt1'  # input port
-wavl_min = 1.25  # simulation wavelength start (microns)
-wavl_max = 1.6  # simulation wavelength end (microns)
-wavl_pts = 51
+wavl_min = 1.45  # simulation wavelength start (microns)
+wavl_max = 1.65  # simulation wavelength end (microns)
+wavl_pts = 101
 
 # define materials structures
 mat_dev = td.material_library["cSi"]["Li1993_293K"]
