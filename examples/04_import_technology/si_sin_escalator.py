@@ -5,14 +5,16 @@
 """
 import gds_tidy3d as gtd
 import tidy3d as td
-
+import os
 
 if __name__ == "__main__":
-    tech_path = "tech.yaml"
+
+    tech_path = os.path.join(os.path.dirname(__file__), "tech.yaml")
     technology = gtd.core.parse_yaml_tech(tech_path)
 
-    fname_gds = "si_sin_escalator.gds"
-    layout = gtd.lyprocessor.load_layout(fname_gds)
+    file_gds = os.path.join(os.path.dirname(__file__), "si_sin_escalator.gds")
+
+    layout = gtd.lyprocessor.load_layout(file_gds)
 
     simulation = gtd.simprocessor.build_sim_from_tech(
         tech=technology,
