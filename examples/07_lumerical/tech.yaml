@@ -30,10 +30,10 @@ technology:
           model: Si (Silicon) - Palik
       sidewall_angle: 85
 
-    - layer: [1, 5]
+    - layer: [4, 0]
       z_base: .3
-      z_span: 0.22
+      z_span: 0.4
       material:
         lum_db:
-          model: Si3N4 (Silicon Nitride) - Phillip
-      sidewall_angle: 80
+          model: Si3N4 (Silicon Nitride) - Luke
+      sidewall_angle: 83
